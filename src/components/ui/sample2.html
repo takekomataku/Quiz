@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>State Basic (Vanilla JS)</title>
+</head>
+<body>
+
+    <div id="state-basic-root">
+        <button id="counter-btn">カウント</button>
+        <p><span id="count-text">0</span>回クリックされました</p>
+
+        <button id="counter-btn">カウント</button>
+        <p><span id="count-text">0</span>回クリックされました</p>
+    </div>
+
+    <script>
+        // --- StateBasic コンポーネントの再現 ---
+
+        // 1. Propsの代わり（初期値の設定）
+        const props = {
+            init: 0 // ここで初期値を指定します
+        };
+
+        // 2. Stateの代わり（変数の定義と初期化）
+        let count = props.init;
+
+        // HTML要素の取得
+        const counterBtn = document.getElementById('counter-btn');
+        const countText = document.getElementById('count-text');
+
+        // 初期値を画面に反映
+        countText.textContent = count;
+
+        // 3. handleClickの代わり（イベントハンドラーと画面更新）
+        const handleClick = () => {
+            // カウント値をインクリメント (setCount(count + 1) に相当)
+            count += 1;
+            
+            // 画面の表示を更新（Reactの再レンダリングに相当）
+            countText.textContent = count;
+        };
+
+        // ボタンにクリックイベントをバインド
+        counterBtn.addEventListener('click', handleClick);
+        
+    </script>
+</body>
+</html>

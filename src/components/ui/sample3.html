@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>State Basic (Vanilla JS)</title>
+</head>
+<body>
+
+    <div id="state-basic-root">
+
+        <div class="counter-item">
+            <button class="counter-btn">カウント</button>
+            <p><span class="count-text">0</span>回クリックされました</p>
+        </div>
+
+        <div class="counter-item">
+            <button class="counter-btn">カウント</button>
+            <p><span class="count-text">0</span>回クリックされました</p>
+        </div>
+        
+    </div>
+
+    <script>
+        // 1. ページ内にある「counter-item」という塊をすべて取得する（配列のようなリストになる）
+        const counterItems = document.querySelectorAll('.counter-item');
+
+        // 2. forEachを使って、1つずつのカウンターに対して同じ処理をセットしていく
+        counterItems.forEach((item) => {
+            // この塊（item）の中にあるボタンとテキストを取得する
+            const counterBtn = item.querySelector('.counter-btn');
+            const countText = item.querySelector('.count-text');
+
+            // それぞれのボタンが独自のカウント（State）を持つように、この中で変数を定義する
+            let count = 0;
+
+            // 初期値を反映
+            countText.textContent = count;
+
+            // クリック時の処理
+            counterBtn.addEventListener('click', () => {
+                count += 1;
+                countText.textContent = count;
+            });
+        });
+    </script>
+</body>
+</html>

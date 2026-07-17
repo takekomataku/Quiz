@@ -1,0 +1,69 @@
+🍀分割代入がない場合
+const data = { name: "Bob", age: 30, city: "大阪" };
+const name = data.name;
+const age = data.age;
+const city = data.city;
+複数行書かないといけないのが面倒
+    →分割代入が出てくる
+
+🍀分割代入がある場合
+const [name, age, city] = ["Alice", 25, "東京"];
+
+
+        ・setState関数
+        const [state, setState] = useState(initialState)
+        state, setStateの順番は入れ替えない
+
+
+⭐️配列とオブジェクトの違い
+    []:順番できまる　※順番を変えてはいけない
+    スキップしたい場合はカンマ（,）で飛ばす
+    {}:キー名できる
+
+
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+
+
+🟥応用（よく使うやつ）
+
+function greet(🟥{ name, age }: { name: string; age: number }🟥引数) {
+  console.log(`${name}さん、${age}歳`);
+}
+※props
+
+
+
+type BoxProps = {
+  children?: ReactNode;
+};
+
+export default function Box({ children }: BoxProps) {
+  return (
+    <div>
+      {children && <div className="box">{children}</div>}
+      配下に何かある時だけ表示しますみたいなやつ？
+    </div>
+  );
+}
+
+
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+値渡しと参照渡し　⭐️⭐️重要
+
+let obj = { x: 1, y: 2 };
+let copyObj = { ...obj };
+
+let copyObj2 = obj; //参照渡しになるので。
+obj.x = 3;
+
+console.log(copyObj.x); //1 値渡し
+console.log(copyObj2.x); //3 参照渡し
+
+////////////オブジェクトの複製＋更新
+            let obj = { x: 1, y: 2 };
+            let copyObj = { 
+                ...obj,
+                x: 3,
+            };
+
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
