@@ -40,7 +40,7 @@ export const questionSchema = yup.object({
   correctChoiceId: yup
     .string()
     .required("正解を選択してください")
-    .oneOf(
+    .oneOf( //この中のどれかしか許さない
       ["1","2","3","4"],
       "正解を選択してください"
     ),
@@ -57,8 +57,10 @@ export const questionSchema = yup.object({
   timeLimitSec: yup
     .number()
     .typeError("数字を入力してください")
+    //required()は「入力されているか？をチェック、
+    // typeError()「入力された値の型が正しいか？をチェック。
     .required("制限時間を入力してください")
-    .integer("整数で入力してください")
+    .integer("整数で入力してください") //整数だけ
     .min(5,"5秒以上で入力してください")
     .max(120,"120秒以内で入力してください"),
 
@@ -67,6 +69,9 @@ export const questionSchema = yup.object({
   category: yup
     .string()
     .required("カテゴリを選択してください")
+    //↑↑↑なんでいるのか。
+    //HTMl何ちゃらでブラウザから入力できてしまうことがあるから、らしい
+    //画面では選べなくても、ブラウザや通信データを改ざんすれば不正な値を送れてしまうことがある」
     .oneOf(
       [
         "JavaScript",
